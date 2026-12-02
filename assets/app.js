@@ -102,6 +102,7 @@
 
       // Authenticated content only. It stays in this page's DOM/memory.
       content.innerHTML = html;
+      document.body.classList.add('bm-unlocked');
       content.hidden = false;
       loginView.hidden = true;
       lockBtn.hidden = false;
@@ -133,6 +134,7 @@
   function lock() {
     // Remove every decrypted node from the DOM.
     while (content.firstChild) content.removeChild(content.firstChild);
+    document.body.classList.remove('bm-unlocked');
     content.hidden = true;
     loginView.hidden = false;
     lockBtn.hidden = true;
