@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>Private Homepage</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-head">
+      <span class="badge" aria-hidden="true">&#128274;</span>
+      <div>
+        <h1 class="site-title">Private Homepage</h1>
+        <p class="site-note">此页面的内容已加密。请输入密码在当前浏览器中解密。</p>
+      </div>
+    </header>
+
+    <section id="login-view" aria-labelledby="site-title">
+      <form id="unlock-form" autocomplete="off" novalidate>
+        <label class="field-label" for="password">密码</label>
+        <div class="field-row">
+          <input id="password" name="password" type="password" class="field-input"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                 inputmode="text" required aria-describedby="error-msg status-msg">
+          <button type="button" id="toggle-visibility" class="btn btn-ghost"
+                  aria-pressed="false" aria-label="显示密码">显示</button>
+        </div>
+        <div class="actions">
+          <button type="submit" id="unlock-btn" class="btn btn-primary">解锁</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">清空</button>
+        </div>
+      </form>
+      <p id="status-msg" class="status" role="status" aria-live="polite"></p>
+      <p id="error-msg" class="error" role="alert" aria-live="assertive"></p>
+    </section>
+
+    <button type="button" id="lock-btn" class="btn btn-ghost lock-top" hidden>锁定页面</button>
+
+    <main id="content" class="content" hidden aria-live="polite"></main>
+
+    <footer class="site-foot">
+      <span>内容仅在此浏览器内存中解密 · 刷新后重新锁定</span>
+    </footer>
+  </div>
+</body>
+</html>
