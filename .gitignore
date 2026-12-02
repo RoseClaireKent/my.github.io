@@ -1,0 +1,39 @@
+# Plaintext sources must NEVER be inside this public repository.
+/private-source/
+private-source/
+/source/
+/tools/
+/node_modules/
+
+# Secrets, keys, environment and password files
+password.txt
+key.txt
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+*secret*
+*password*.txt
+
+# Plaintext / original documents
+original.html
+plaintext.html
+*.plaintext.*
+*.source.html
+private-notes*
+*.doc
+*.docx
+*.pdf
+
+# Build / temp / editor leftovers
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
