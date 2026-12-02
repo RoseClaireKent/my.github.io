@@ -227,3 +227,84 @@ a:focus-visible {
   #toggle-visibility { flex: 1 1 100%; }
   .actions .btn { flex: 1 1 100%; }
 }
+
+/* ===== Decrypted bookmark page (styles only; no plaintext content here) ===== */
+.bm-unlocked .shell { max-width: 1120px; }
+.bm-unlocked .content { padding: clamp(18px, 3vw, 30px); }
+
+.bm-page { min-width: 0; }
+.bm-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.bm-head-text { min-width: 0; }
+.bm-title { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+.bm-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.bm-lock-btn { flex: 0 0 auto; margin-top: 0; }
+.bm-meta { margin: 14px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.bm-notice {
+  margin: 8px 0 0; padding: 10px 12px; font-size: 13px; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.bm-cat { margin-top: 22px; --bm-accent: var(--accent); }
+.bm-cat-0 { --bm-accent: #e6d9a8; }
+.bm-cat-1 { --bm-accent: #e0b8cb; }
+.bm-cat-2 { --bm-accent: #b8d8e0; }
+.bm-cat-3 { --bm-accent: #c2e0b8; }
+.bm-cat-4 { --bm-accent: #e0d0a8; }
+.bm-cat-5 { --bm-accent: #cdb8e6; }
+.bm-cat-6 { --bm-accent: #d0d0d0; }
+.bm-cat-7 { --bm-accent: #e6b8b8; }
+.bm-cat-8 { --bm-accent: #b8c8e0; }
+
+.bm-cat-summary {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 8px 10px 8px 12px; cursor: pointer; list-style: none;
+  border-left: 4px solid var(--bm-accent);
+  border-radius: 8px; background: var(--surface-2);
+  font-size: 15px;
+}
+.bm-cat-summary::-webkit-details-marker { display: none; }
+.bm-cat-summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bm-cat-dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--bm-accent); }
+.bm-cat-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-cat-count {
+  flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 8px;
+}
+.bm-cat-caption { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-cat-chevron { margin-left: auto; color: var(--muted); font-size: 18px; line-height: 1; transition: transform .15s ease; }
+details[open] > .bm-cat-summary .bm-cat-chevron { transform: rotate(180deg); }
+
+.bm-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px; margin-top: 12px; min-width: 0;
+}
+.bm-card {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 10px 12px; text-decoration: none; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; transition: border-color .15s ease, transform .05s ease;
+}
+.bm-card:hover { border-color: var(--bm-accent); }
+.bm-card:active { transform: translateY(1px); }
+.bm-icon {
+  flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--surface); font-size: 14px; font-weight: 700; color: var(--accent);
+}
+.bm-icon img { width: 100%; height: 100%; object-fit: contain; }
+.bm-icon-fallback { border: 1px solid var(--border); }
+.bm-card-body { display: flex; flex-direction: column; min-width: 0; }
+.bm-card-title, .bm-card-host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-card-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.bm-card-host { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.bm-sep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 3px 0; }
+.bm-foot { margin-top: 26px; font-size: 12px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .bm-grid { grid-template-columns: 1fr; }
+  .bm-head { flex-direction: column; }
+  .bm-lock-btn { align-self: flex-start; }
+  .bm-cat-caption { display: none; }
+}
