@@ -9,7 +9,7 @@
 | 仓库 | `RoseClaireKent/my.github.io`（public） |
 | 部署分支 | `main`，仓库根目录 |
 | 发布方式 | GitHub Pages → Deploy from a branch → main / root |
-| 实际网址 | 以仓库 Settings → Pages 显示的地址为准；该仓库名不是「用户名.github.io」，属于项目站点，通常带仓库名子路径 |
+| 实际网址 | `https://roseclairekent.github.io/my.github.io/`（项目站点，带仓库名子路径；仓库未改名） |
 
 `.nojekyll` 用于跳过 Jekyll 处理；所有资源均使用相对路径（`./assets/...`、`./encrypted/...`），因此子路径部署可用。
 
@@ -19,6 +19,7 @@
 
 ```
 EncryptedHomepageProject/
+├── encrypt.bat                Windows 一键启动加密工具（自动定位 Node，不含密码）
 ├── private-source/
 │   └── content.html          明文源文件，仅保存在本地
 ├── tools/
@@ -36,7 +37,7 @@ EncryptedHomepageProject/
     └── README.md
 ```
 
-`private-source/` 与 `tools/` 位于 `public-site/` 之外，物理上不可能被公开发布目录跟踪；`.gitignore` 另有一层防御性排除规则。
+`private-source/` 与 `tools/` 位于 `public-site/` 之外，物理上不可能被公开发布目录跟踪；`.gitignore` 另有一层防御性排除规则。`encrypt.bat` 只含启动命令，不含密码，也不在发布目录内。
 
 ## 加密参数
 
@@ -60,24 +61,28 @@ EncryptedHomepageProject/
 ## 修改内容并重新加密
 
 1. 用编辑器打开本地 `private-source/content.html`（HTML 片段，可自由改内容）。
-2. 在本机终端进入 `EncryptedHomepageProject/` 目录，运行：
+2. 在本机终端进入 `EncryptedHomepageProject/` 目录，运行加密工具：
 
-   ```
-   node tools/encrypt-site.mjs
-   ```
+   - **Windows（推荐）**：双击或在终端运行 `.\encrypt.bat`。它会自动定位 Node.js（包括未加入 PATH 的便携版）、切换 UTF-8 代码页，不需要 `node` 命令可用。
+   - **其他环境 / 已安装 Node 18+**：`node tools/encrypt-site.mjs`
+
+   若手动调用时出现「无法将 node 项识别为…」，说明该终端的 PATH 里没有 Node；改用 `encrypt.bat`，或把 Node 安装目录加入 PATH，或用 `node.exe` 的绝对路径调用同一个 `.mjs` 文件。
 
    脚本隐藏输入密码、要求输入两次确认，密码不回显、不写盘、不进日志、不通过命令行参数传递。每次运行都会生成新的随机 salt 与 IV，并在写出前做一次加解密自检。
+
 3. 运行发布前检查：
 
    ```
    node tools/check-public.mjs
    ```
 
+   同样地，若 `node` 不在 PATH，用 Node 的绝对路径运行该脚本即可。
+
 4. 本地预览（可选）：`node tools/serve.mjs`，然后打开 `http://127.0.0.1:8787/`。
 
 ## 更换密码
 
-密码不是单独存储的，而是参与派生密钥。换密码等同于重新加密：再次运行 `node tools/encrypt-site.mjs` 输入新密码，重新部署 `public-site/`。新密文上线后，旧密码不再能解密新内容；若旧密文曾被下载，旧密码仍能解开那份旧文件，因此不要长期保留旧密文副本。
+密码不是单独存储的，而是参与派生密钥。换密码等同于重新加密：再次运行 `.\encrypt.bat`（或 `node tools/encrypt-site.mjs`）输入新密码，重新部署 `public-site/`。新密文上线后，旧密码不再能解密新内容；若旧密文曾被下载，旧密码仍能解开那份旧文件，因此不要长期保留旧密文副本。
 
 **忘记密码后无法恢复内容**，不提供找回后门。
 
