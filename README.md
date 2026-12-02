@@ -2,6 +2,8 @@
 
 一个纯静态的加密主页。公开仓库里只有「解锁界面」和一份密文：输入正确密码后，浏览器用 Web Crypto API 在本地解密并显示内容。没有后端、没有数据库、没有第三方依赖。
 
+当前内容是本地 RCK 收藏夹的**静态快照**（9 个分类、93 个链接），图标全部内联为 data URI，解密后的页面不会请求任何外部资源；只能查看与点击，不支持编辑、拖拽、排序或在线保存。
+
 ## 仓库与发布
 
 | 项目 | 值 |
@@ -23,6 +25,7 @@ EncryptedHomepageProject/
 ├── private-source/
 │   └── content.html          明文源文件，仅保存在本地
 ├── tools/
+│   ├── build-content.mjs    从本地 RCK 书签数据重建明文源
 │   ├── encrypt-site.mjs      本地加密工具（Node 内置 crypto）
 │   ├── check-public.mjs      发布前明文/秘密检查
 │   └── serve.mjs             本地测试用静态服务器
@@ -52,7 +55,7 @@ EncryptedHomepageProject/
 ## 日常使用
 
 1. 打开网址，输入密码，点「解锁」或按 Enter。
-2. 解密成功后显示主页；点「锁定页面」会清除页面中的解密内容并回到密码页。
+2. 解密成功后显示收藏夹；分类标题可点击折叠/展开，点「锁定页面」会清除页面中的解密内容并回到密码页。
 3. 刷新或关闭页面后默认重新输入密码。不提供「记住密码」功能。
 4. 换一台电脑或手机，不需要安装软件、不需要复制证书或密钥，只要知道网址和密码即可访问。
 
@@ -60,25 +63,27 @@ EncryptedHomepageProject/
 
 ## 修改内容并重新加密
 
-1. 用编辑器打开本地 `private-source/content.html`（HTML 片段，可自由改内容）。
-2. 在本机终端进入 `EncryptedHomepageProject/` 目录，运行加密工具：
+两种方式，任选其一：
 
-   - **Windows（推荐）**：双击或在终端运行 `.\encrypt.bat`。它会自动定位 Node.js（包括未加入 PATH 的便携版）、切换 UTF-8 代码页，不需要 `node` 命令可用。
-   - **其他环境 / 已安装 Node 18+**：`node tools/encrypt-site.mjs`
+- **从 RCK 数据重建**：确认本地 `rck/data/seed.json` 存在，运行 `node tools/build-content.mjs`。它会把分类、链接、图标（含本地图标转 data URI）重新生成到 `private-source/content.html`。
+- **直接编辑**：用编辑器修改 `private-source/content.html`（HTML 片段，只能使用 class、不能写 `<script>` 或 `<style>`，图片只能用 data URI；CSP 会阻止内联样式与脚本）。
 
-   若手动调用时出现「无法将 node 项识别为…」，说明该终端的 PATH 里没有 Node；改用 `encrypt.bat`，或把 Node 安装目录加入 PATH，或用 `node.exe` 的绝对路径调用同一个 `.mjs` 文件。
+然后在本机终端进入 `EncryptedHomepageProject/` 目录，运行加密工具：
 
-   脚本隐藏输入密码、要求输入两次确认，密码不回显、不写盘、不进日志、不通过命令行参数传递。每次运行都会生成新的随机 salt 与 IV，并在写出前做一次加解密自检。
+- **Windows（推荐）**：双击或在终端运行 `.\encrypt.bat`。它会自动定位 Node.js（包括未加入 PATH 的便携版）、切换 UTF-8 代码页，不需要 `node` 命令可用。
+- **其他环境 / 已安装 Node 18+**：`node tools/encrypt-site.mjs`
 
-3. 运行发布前检查：
+若手动调用时出现「无法将 node 项识别为…」，说明该终端的 PATH 里没有 Node；改用 `encrypt.bat`，或把 Node 安装目录加入 PATH，或用 `node.exe` 的绝对路径调用同一个 `.mjs` 文件。
 
-   ```
-   node tools/check-public.mjs
-   ```
+脚本隐藏输入密码、要求输入两次确认，密码不回显、不写盘、不进日志、不通过命令行参数传递。每次运行都会生成新的随机 salt 与 IV，并在写出前做一次加解密自检。
 
-   同样地，若 `node` 不在 PATH，用 Node 的绝对路径运行该脚本即可。
+运行发布前检查：
 
-4. 本地预览（可选）：`node tools/serve.mjs`，然后打开 `http://127.0.0.1:8787/`。
+```
+node tools/check-public.mjs
+```
+
+本地预览（可选）：`node tools/serve.mjs`，然后打开 `http://127.0.0.1:8787/`。
 
 ## 更换密码
 
@@ -90,10 +95,13 @@ EncryptedHomepageProject/
 
 把 `public-site/` 中改动过的文件上传到 `main` 分支根目录即可（GitHub Pages 会自动重新构建）。若只改了页面样式或脚本，不需要重新运行加密工具；只有内容或密码变化才需要重新加密。
 
+**密文文件较大（约 110 KB，其中 base64 是超长单行），不要用 GitHub 网页编辑器粘贴**：编辑器会截断超长行。请用 GitHub 网页端进入 `encrypted/` 目录 → Add file → Upload files，上传本地 `public-site/encrypted/site.enc.json` 覆盖同名文件；CSS/JS/README 等短行文件仍可用网页编辑器更新。
+
 ## 本地备份与恢复
 
 - 备份：把整个 `EncryptedHomepageProject/` 目录（含 `private-source/` 与 `tools/`）复制到加密的离线介质。公开仓库里没有明文，仅克隆仓库无法还原内容。
-- 恢复：在新电脑安装 Node.js 18+，还原该目录，按需修改 `private-source/content.html`，运行加密工具与检查脚本，再部署 `public-site/`。
+- 改造前的完整回滚点保存在工作区 `backups/2026-12-02_1017/`（含 RCK 站点归档与 v1 演示版归档，详见该目录 `MANIFEST.md`）。
+- 恢复：在新电脑安装 Node.js 18+，还原该目录与本地 RCK 数据，按需重建明文源，运行加密工具与检查脚本，再部署 `public-site/`。
 - 建议同时备份一份 `encrypted/site.enc.json` 与当时的密码（分开保管），以便验证历史版本。
 
 ## 安全边界（务必阅读）
